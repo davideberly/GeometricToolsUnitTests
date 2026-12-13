@@ -2078,8 +2078,21 @@ void UnitTestBSRational::NegativeRoundTowardZero(float z, Rational const& input)
 
 namespace gtl
 {
+    using BSR0 = BSRational<UIntegerAP32>;
+    using BSN0 = BSNumber<UIntegerAP32>;
     template class BSRational<UIntegerAP32>;
-    template class BSRational<UIntegerFP32<8>>;
+    template void Convert(BSR0 const&, std::size_t, APRoundingMode, BSN0&);
+    template void Convert(BSR0 const&, std::size_t, APRoundingMode, BSR0&);
+    template void Convert(BSR0 const&, APRoundingMode, float&);
+    template void Convert(BSR0 const&, APRoundingMode, double&);
+
+    using BSR1 = BSRational<UIntegerFP32<32>>;
+    using BSN1 = BSNumber<UIntegerFP32<32>>;
+    template class BSRational<UIntegerFP32<32>>;
+    template void Convert(BSR1 const&, std::size_t, APRoundingMode, BSN1&);
+    template void Convert(BSR1 const&, std::size_t, APRoundingMode, BSR1&);
+    template void Convert(BSR1 const&, APRoundingMode, float&);
+    template void Convert(BSR1 const&, APRoundingMode, double&);
 }
 
 namespace std

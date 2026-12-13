@@ -2042,7 +2042,10 @@ void UnitTestBSNumber::NegativeRoundTowardZero(float z, Number const& input)
 namespace gtl
 {
     template class BSNumber<UIntegerAP32>;
+    template void Convert(BSNumber<UIntegerAP32> const&, std::size_t, APRoundingMode, BSNumber<UIntegerAP32>&);
+
     template class BSNumber<UIntegerFP32<8>>;
+    template void Convert(BSNumber<UIntegerFP32<4>> const&, std::size_t, APRoundingMode, BSNumber<UIntegerFP32<4>>&);
 }
 
 namespace std
