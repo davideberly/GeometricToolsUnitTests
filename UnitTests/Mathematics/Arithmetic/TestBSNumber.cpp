@@ -790,7 +790,7 @@ void UnitTestBSNumber::ConvertBSNumberSpecifiedPrecision()
     // 1^[52] 0^[20] internally. This has to be shifted right to satisfy
     // the invariant that the UInteger part of y is a positive odd number.
     Number y{};
-    xsqr.Convert(72, APRoundingMode::TO_NEAREST, y);
+    Convert(xsqr, 72, APRoundingMode::TO_NEAREST, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -804,7 +804,7 @@ void UnitTestBSNumber::ConvertBSNumberSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::TO_NEAREST, y);
+    Convert(xsqr, 52, APRoundingMode::TO_NEAREST, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -819,7 +819,7 @@ void UnitTestBSNumber::ConvertBSNumberSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::UPWARD, y);
+    Convert(xsqr, 52, APRoundingMode::UPWARD, y);
     // y.biasedExponent = 2048, y.exponent = 2048
     // y.numBits = 1, y.bits = 1
     // y = 1 * 2^{2048}
@@ -832,7 +832,7 @@ void UnitTestBSNumber::ConvertBSNumberSpecifiedPrecision()
         y.GetUInteger().GetBits()[0] == 0x00000001u,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::DOWNWARD, y);
+    Convert(xsqr, 52, APRoundingMode::DOWNWARD, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -847,7 +847,7 @@ void UnitTestBSNumber::ConvertBSNumberSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::TOWARD_ZERO, y);
+    Convert(xsqr, 52, APRoundingMode::TOWARD_ZERO, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -1539,7 +1539,7 @@ void UnitTestBSNumber::PositiveRoundNearest(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TO_NEAREST, output);
+        Convert(input, precision, APRoundingMode::TO_NEAREST, output);
         values[precision].number = (float)output;
     }
 
@@ -1602,7 +1602,7 @@ void UnitTestBSNumber::PositiveRoundUpward(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::UPWARD, output);
+        Convert(input, precision, APRoundingMode::UPWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1665,7 +1665,7 @@ void UnitTestBSNumber::PositiveRoundDownward(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::DOWNWARD, output);
+        Convert(input, precision, APRoundingMode::DOWNWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1728,7 +1728,7 @@ void UnitTestBSNumber::PositiveRoundTowardZero(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TOWARD_ZERO, output);
+        Convert(input, precision, APRoundingMode::TOWARD_ZERO, output);
         values[precision].number = (float)output;
     }
 
@@ -1791,7 +1791,7 @@ void UnitTestBSNumber::NegativeRoundNearest(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TO_NEAREST, output);
+        Convert(input, precision, APRoundingMode::TO_NEAREST, output);
         values[precision].number = (float)output;
     }
 
@@ -1854,7 +1854,7 @@ void UnitTestBSNumber::NegativeRoundUpward(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::UPWARD, output);
+        Convert(input, precision, APRoundingMode::UPWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1917,7 +1917,7 @@ void UnitTestBSNumber::NegativeRoundDownward(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::DOWNWARD, output);
+        Convert(input, precision, APRoundingMode::DOWNWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1980,7 +1980,7 @@ void UnitTestBSNumber::NegativeRoundTowardZero(float z, Number const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TOWARD_ZERO, output);
+        Convert(input, precision, APRoundingMode::TOWARD_ZERO, output);
         values[precision].number = (float)output;
     }
 

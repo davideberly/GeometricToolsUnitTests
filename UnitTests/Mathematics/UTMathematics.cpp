@@ -484,13 +484,6 @@ void UTMathematics::Containment2D::Execute()
     Postcall();
 #endif
 
-#if defined(UT_MATHEMATICS_CONTELLIPSE2MINCR)
-    Precall();
-    extern void TestContEllipse2MinCR();
-    TestContEllipse2MinCR();
-    Postcall();
-#endif
-
 #if defined(UT_MATHEMATICS_CONTORIENTEDBOX2)
     Precall();
     extern void TestContOrientedBox2();
@@ -498,17 +491,10 @@ void UTMathematics::Containment2D::Execute()
     Postcall();
 #endif
 
-#if defined(UT_MATHEMATICS_CONTPOINTINPOLYGON2)
+#if defined(UT_MATHEMATICS_CONTPOLYGON2)
     Precall();
-    extern void TestContPointInPolygon2();
-    TestContPointInPolygon2();
-    Postcall();
-#endif
-
-#if defined(UT_MATHEMATICS_CONTSCRIBECIRCLE2)
-    Precall();
-    extern void TestContScribeCircle2();
-    TestContScribeCircle2();
+    extern void TestContPolygon2();
+    TestContPolygon2();
     Postcall();
 #endif
 #endif
@@ -526,6 +512,13 @@ void UTMathematics::Containment3D::Execute()
     Postcall();
 #endif
 
+#if defined(UT_MATHEMATICS_CONTCIRCLE3)
+    Precall();
+    extern void TestContCircle3();
+    TestContCircle3();
+    Postcall();
+#endif
+
 #if defined(UT_MATHEMATICS_CONTCYLINDER3)
     Precall();
     extern void TestContCylinder3();
@@ -537,13 +530,6 @@ void UTMathematics::Containment3D::Execute()
     Precall();
     extern void TestContEllipsoid3();
     TestContEllipsoid3();
-    Postcall();
-#endif
-
-#if defined(UT_MATHEMATICS_CONTELLIPSOID3MINCR)
-    Precall();
-    extern void TestContEllipsoid3MinCR();
-    TestContEllipsoid3MinCR();
     Postcall();
 #endif
 
@@ -565,20 +551,6 @@ void UTMathematics::Containment3D::Execute()
     Precall();
     extern void TestContPolyhedron3();
     TestContPolyhedron3();
-    Postcall();
-#endif
-
-#if defined(UT_MATHEMATICS_CONTSCRIBECIRCLE3)
-    Precall();
-    extern void TestContScribeCircle3();
-    TestContScribeCircle3();
-    Postcall();
-#endif
-
-#if defined(UT_MATHEMATICS_CONTSCRIBESPHERE3)
-    Precall();
-    extern void TestContScribeSphere3();
-    TestContScribeSphere3();
     Postcall();
 #endif
 
@@ -1746,8 +1718,8 @@ void UTMathematics::Geometry3D::Execute()
 
 #if defined(UT_MATHEMATICS_CONFORMALMAPGENUS0)
     Precall();
-    extern void TestConformalMapGenus0();
-    TestConformalMapGenus0();
+    extern void TestConformalMapGenusZero();
+    TestConformalMapGenusZero();
     Postcall();
 #endif
 
@@ -3240,13 +3212,6 @@ void UTMathematics::Meshes::Execute()
     Precall();
     extern void TestPlanarMesh();
     TestPlanarMesh();
-    Postcall();
-#endif
-
-#if defined(UT_MATHEMATICS_RECTANGLEMESH)
-    Precall();
-    extern void TestRectangleMesh();
-    TestRectangleMesh();
     Postcall();
 #endif
 

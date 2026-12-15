@@ -281,6 +281,8 @@
     <ClCompile Include="Mathematics\ImageProcessing\TestGradientAnisotropic2.cpp" />
     <ClCompile Include="Mathematics\ImageProcessing\TestGradientAnisotropic3.cpp" />
     <ClCompile Include="Mathematics\ImageProcessing\TestHistogram.cpp" />
+    <ClCompile Include="Mathematics\ImageProcessing\TestImage2.cpp" />
+    <ClCompile Include="Mathematics\ImageProcessing\TestImage3.cpp" />
     <ClCompile Include="Mathematics\ImageProcessing\TestMarchingCubes.cpp" />
     <ClCompile Include="Mathematics\ImageProcessing\TestMorphology.cpp" />
     <ClCompile Include="Mathematics\ImageProcessing\TestMorphology2.cpp" />

@@ -1800,6 +1800,12 @@
     <ClCompile Include="Mathematics\Intersection\3D\TestIntrTriangle3OrientedBox3.cpp">
       <Filter>Mathematics\Intersection\3D</Filter>
     </ClCompile>
+    <ClCompile Include="Mathematics\ImageProcessing\TestImage2.cpp">
+      <Filter>Mathematics\ImageProcessing</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematics\ImageProcessing\TestImage3.cpp">
+      <Filter>Mathematics\ImageProcessing</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="UnitTestsConfiguration.h">
@@ -1826,7 +1832,7 @@
     <ClInclude Include="Mathematics\UTMathematics.h">
       <Filter>Mathematics</Filter>
     </ClInclude>
-   </ItemGroup>
+  </ItemGroup>
   <ItemGroup>
     <None Include="Mathematics\Approximation\2D\Input\RandomUnitPoints2D_Double_1024.binary">
       <Filter>Mathematics\Approximation\2D\Input</Filter>

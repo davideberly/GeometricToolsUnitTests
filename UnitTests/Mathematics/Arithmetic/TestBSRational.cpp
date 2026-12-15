@@ -791,7 +791,7 @@ void UnitTestBSRational::ConvertBSRationalSpecifiedPrecision()
     // 1^[52] 0^[20] internally. This has to be shifted right to satisfy
     // the invariant that the UInteger part of y is a positive odd number.
     Number y(0);
-    xsqr.Convert(72, APRoundingMode::TO_NEAREST, y);
+    Convert(xsqr, 72, APRoundingMode::TO_NEAREST, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -805,7 +805,7 @@ void UnitTestBSRational::ConvertBSRationalSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::TO_NEAREST, y);
+    Convert(xsqr, 52, APRoundingMode::TO_NEAREST, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -820,7 +820,7 @@ void UnitTestBSRational::ConvertBSRationalSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::UPWARD, y);
+    Convert(xsqr, 52, APRoundingMode::UPWARD, y);
     // y.biasedExponent = 2048, y.exponent = 2048
     // y.numBits = 1, y.bits = 1
     // y = 1 * 2^{2048}
@@ -833,7 +833,7 @@ void UnitTestBSRational::ConvertBSRationalSpecifiedPrecision()
         y.GetUInteger().GetBits()[0] == 0x00000001u,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::DOWNWARD, y);
+    Convert(xsqr, 52, APRoundingMode::DOWNWARD, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -848,7 +848,7 @@ void UnitTestBSRational::ConvertBSRationalSpecifiedPrecision()
         y.GetUInteger().GetBits()[1] == 0x000fffffu,
         "Incorrect representation.");
 
-    xsqr.Convert(52, APRoundingMode::TOWARD_ZERO, y);
+    Convert(xsqr, 52, APRoundingMode::TOWARD_ZERO, y);
     // y.biasedExponent = 1996, y.exponent = 2047
     // y.numBits = 52, y.bits = 000fffff ffffffff
     // y = 1^[52] * 2^{1996}
@@ -1441,7 +1441,7 @@ void UnitTestBSRational::Multiplication()
     x = Rational(Number(number0) * multiplier0, multiplier0);
     y = Rational(Number(number1) * multiplier1, multiplier1);
     z0 = x * y;
-    z0.Convert(128, APRoundingMode::TO_NEAREST, z2);
+    Convert(z0, 128, APRoundingMode::TO_NEAREST, z2);
 
     std::array<std::uint64_t, 2> u0 = { 0, 0 }, u1 = { 0, 0 };
     std::array<std::uint64_t, 4> p = { 0, 0, 0, 0 };
@@ -1540,20 +1540,20 @@ void UnitTestBSRational::Conversions()
     IEEEBinary64 u, v;
     u.number = 1.3286488144750983054;  // u.encoding has final bits 0000
     Rational ru(u.number), rv{};
-    ru.Convert(128, APRoundingMode::TO_NEAREST, rv);
+    Convert(ru, 128, APRoundingMode::TO_NEAREST, rv);
     v.number = rv;
     UTAssert(v.encoding == u.encoding, "Incorrect conversion.");
 
     u.encoding |= 1;  // u.encoding has final bits 0001
     ru = Rational(u.number);
-    ru.Convert(128, APRoundingMode::TO_NEAREST, rv);
+    Convert(ru, 128, APRoundingMode::TO_NEAREST, rv);
     v.number = rv;
     UTAssert(v.encoding == u.encoding, "Incorrect conversion.");
 
     u.number = 1.3286488144750983054;
     u.encoding |= 2;  // u.encoding has final bits 0010
     ru = Rational(u.number);
-    ru.Convert(128, APRoundingMode::TO_NEAREST, rv);
+    Convert(ru, 128, APRoundingMode::TO_NEAREST, rv);
     v.number = rv;
     UTAssert(v.encoding == u.encoding, "Incorrect conversion.");
 }
@@ -1566,7 +1566,7 @@ void UnitTestBSRational::PositiveRoundNearest(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TO_NEAREST, output);
+        Convert(input, precision, APRoundingMode::TO_NEAREST, output);
         values[precision].number = (float)output;
     }
 
@@ -1630,7 +1630,7 @@ void UnitTestBSRational::PositiveRoundUpward(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::UPWARD, output);
+        Convert(input, precision, APRoundingMode::UPWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1694,7 +1694,7 @@ void UnitTestBSRational::PositiveRoundDownward(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::DOWNWARD, output);
+        Convert(input, precision, APRoundingMode::DOWNWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1758,7 +1758,7 @@ void UnitTestBSRational::PositiveRoundTowardZero(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TOWARD_ZERO, output);
+        Convert(input, precision, APRoundingMode::TOWARD_ZERO, output);
         values[precision].number = (float)output;
     }
 
@@ -1822,7 +1822,7 @@ void UnitTestBSRational::NegativeRoundNearest(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TO_NEAREST, output);
+        Convert(input, precision, APRoundingMode::TO_NEAREST, output);
         values[precision].number = (float)output;
     }
 
@@ -1886,7 +1886,7 @@ void UnitTestBSRational::NegativeRoundUpward(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::UPWARD, output);
+        Convert(input, precision, APRoundingMode::UPWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -1950,7 +1950,7 @@ void UnitTestBSRational::NegativeRoundDownward(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::DOWNWARD, output);
+        Convert(input, precision, APRoundingMode::DOWNWARD, output);
         values[precision].number = (float)output;
     }
 
@@ -2014,7 +2014,7 @@ void UnitTestBSRational::NegativeRoundTowardZero(float z, Rational const& input)
     values[0].number = z;
     for (std::size_t precision = 1; precision < 19; ++precision)
     {
-        input.Convert(precision, APRoundingMode::TOWARD_ZERO, output);
+        Convert(input, precision, APRoundingMode::TOWARD_ZERO, output);
         values[precision].number = (float)output;
     }
 
